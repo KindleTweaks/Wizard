@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KindleTweaks' Wizard</title>
+
+    <!-- Material Theming -->
+    <link href="https://cdn.jsdelivr.net/npm/beercss@4.0.21/dist/cdn/beer.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@4.0.21/dist/cdn/beer.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header class="fixed transparent center-align min">
+    <div class="margin">
+        <nav class="toolbar elevate min">
+            <a class="active">
+                <i>wb_sunny</i>
+            </a>
+
+            <a>
+                <i>chat</i>
+            </a>
+
+            <a>
+                <i>book</i>
+            </a>
+        </nav>
+    </div>
+</header>
+
+    <div class="absolute middle center">
+        <div class="page" id="load"> <!-- Aesthetics -->
+            <div class="shape loading-indicator small"></div>
+        </div>
+
+        <div class="page active" id="home">
+            <button class="chip">KindleTweaks</button> <button class="chip">Automated</button><br/>
+            <h1 class="wavy-underline">Jailbreaking Wizard</h1>
+
+            <p>Jailbreak Your Kindle with Ease Using this KindleTweaks Utility.</p>
+
+            <button class="round extra top-margin" onclick="nav(`#one`);">
+                <i>arrow_forward</i> Begin
+            </button>
+
+            <button class="round extra top-margin" onclick="nav(`#one`);">
+                <i>download</i> Filler Files
+            </button>
+        </div>
+
+        <div class="page top" id="one">
+            <button class="chip" onclick="nav(`#home`);">
+                <i>arrow_back</i>
+                <span>Previous</span>
+            </button><br/>
+
+            <h1 class="wavy-underline">Step One</h1>
+
+            <p>Enter your Kindle's Serial Number Below.</p>
+
+            <div class="field label border" id="wrapper1">
+                <input type="text" id="serial" maxlength="8">
+                <label>Serial Number</label>
+            </div>
+
+            <table class="stripes border fly hidden">
+                <tbody>
+                    <tr><td><strong>Kindle Name</strong></td><td id="name">...</td></tr>
+                    <tr><td><strong>Codename</strong></td><td id="codename">...</td></tr>
+                    <tr><td><strong>Release Year</strong></td><td id="release">...</td></tr>
+                </tbody>
+            </table>
+
+            <!-- Pass 'this' For Disabled Handling ;p -->
+            <button class="round extra top-margin" onclick="nav(`#two`, this);" id="next1" disabled>
+                <i>arrow_forward</i> Next
+            </button>
+        </div>
+
+        <div class="page top" id="two">
+            <button class="chip" onclick="nav(`#one`);">
+                <i>arrow_back</i>
+                <span>Previous</span>
+            </button><br/>
+
+            <h1 class="wavy-underline">Step Two</h1>
+
+            <p>Enter your Kindle's Firmware Version Below.</p>
+
+            <div class="field label border" id="wrapper2">
+                <input type="text" id="firmware" maxlength="16"> <!-- General Rule Is X.XX.[XX.XX.XX.XX]-->
+                <label>Kindle Firmware</label>
+            </div>
+
+            <button class="round extra top-margin" onclick="nav(`#three`, this);" id="next2" disabled>
+                <i>arrow_forward</i> Next
+            </button>
+        </div>
+
+        <div class="page top" id="three">
+            <button class="chip" onclick="nav(`#two`);">
+                <i>arrow_back</i>
+                <span>Previous</span>
+            </button><br/>
+
+            <h1 class="wavy-underline">Step Three</h1>
+
+            <p>Is your Kindle Registered (Can It)?</p>
+
+            <nav class="group connected">
+                <button class="left-round" id="yes"><i>check</i> <span>Yes</span></button>
+                <button class="right-round" id="no"><i>close</i> <span>No</span></button>
+            </nav>
+
+            <button class="round extra top-margin" onclick="nav(`#results`, this);" id="next3" disabled>
+                <i>arrow_forward</i> Finish
+            </button>
+        </div>
+
+        <div class="page top" id="results">
+            <button class="chip" onclick="nav(`#three`);">
+                <i>arrow_back</i>
+                <span>Previous</span>
+            </button><br/>
+
+            <h1 class="wavy-underline">Results</h1>
+
+            <p>We Have Determined the Appropriate Jailbreak is:</p>
+
+            <h2><strong id="result">Loading...</strong>.</h2>
+
+            <button class="round extra top-margin" id="next4" disabled>
+                <i>check</i> Proceed to Guide
+            </button>
+        </div>
+    </div>
+</body>
+</html>
